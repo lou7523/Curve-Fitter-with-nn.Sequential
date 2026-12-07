@@ -12,10 +12,10 @@ print(x.shape)                                  #prints x as a 2D matrix
 print(y.shape)                                  #prints t as a 2D matrix
 
 rede = nn.Sequential(
-    nn.Linear(1, 32),                            
+    nn.Linear(1, 32),
     nn.ReLU(),
-    nn.Linear(32,32), 
-    nn.ReLU(), 
+    nn.Linear(32, 32),
+    nn.ReLU(),  
     nn.Linear(32, 1)
 )
 
@@ -79,3 +79,11 @@ for epoch in range(2001):
 
 plt.ioff()
 plt.show()
+
+#when you remove both ReLUs the neural network doesnt know how to bend so it can only learn in straigth lines
+
+#when nn.Linear becomes (1,2) and (2, 2) and (2, 1) it makes the curve more sharp
+
+#if we chang from Adam to SGD the loss is 0.01 when for Adam is 0.004 and the network doesnt the as good as fast as Adam
+
+#with lr=0.1 the learning curve bounces a lot!
