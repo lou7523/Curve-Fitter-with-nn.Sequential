@@ -40,6 +40,21 @@ optimizer = torch.optim.Adam(rede.parameters(), lr=0.01)
 
 history = []
 
+plt.ion()
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+with torch.no_grad():
+    prediction = rede(x)
+
+ax1.scatter(x, y, label="dados")
+line, = ax1.plot(x, prediction, color="red", label="rede")
+ax1.set_title("Rede")
+ax1.legend()
+
+curve, = ax2.plot([], [])
+ax2.set_title("Learning Curve")
+ax2.set_yscale("log")
+
 for epoch in range(2001):
     y_pred = rede(x)
     loss = F.smooth_l1_loss(y_pred, y)
@@ -49,10 +64,18 @@ for epoch in range(2001):
 
     history.append(loss.item())
 
+    if epoch % 5 == 0:
+        with torch.no_grad():
+            prediction = rede(x)
+            
+        line.set_ydata(prediction)
+        curve.set_data(range(len(history)), history)
+        ax2.relim()
+        ax2.autoscale_view()
+        plt.pause(0.01)
+
     if epoch % 200 == 0:
         print(epoch, loss.item())
 
-fig, ax = plt.subplots()
-ax.scatter(x, y, s=10)                                #draws on the graph each dot corresponding to x, y, s = size of each dot
-ax.set_title("Gráfico do Seno")     
-plt.show()                                      #pauses the program until the windows is closed
+plt.ioff()
+plt.show()
